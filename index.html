@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web de Aaron Reyna | SMR</title>
+    <!-- jQuery (Necesario para la interactividad) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <style>
+        /* --- ESTILOS BÁSICOS Y ESTRUCTURA --- */
+        body {
+            font-family: 'Verdana', sans-serif; /* Fuente estándar, se ve bien y es segura */
+            background-color: #e0e0e0; /* Fondo gris claro para destacar el contenido */
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        /* Contenedor principal: Simula una hoja o caja centrada */
+        #contenedor {
+            max-width: 960px;
+            margin: 0 auto; /* Centrar horizontalmente */
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1); /* Sombra sencilla */
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: #333; /* Gris oscuro */
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header span {
+            color: #4CAF50; /* Un verde estilo "terminal" o tecnológico */
+        }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            background-color: #444;
+            border-bottom: 4px solid #4CAF50;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Para limpiar los flotados si usáramos float, o flexbox */
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            /* Elementos de lista */
+        }
+
+        nav a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        nav a.activo {
+            background-color: #4CAF50;
+        }
+
+        /* --- CONTENIDO PRINCIPAL --- */
+        main {
+            padding: 30px;
+            min-height: 400px;
+        }
+
+        section {
+            display: none; /* Ocultamos todas por defecto */
+        }
+
+        /* Títulos de sección */
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+        }
+
+        /* --- ESTILOS ESPECÍFICOS --- */
+        
+        /* Cajas de presentación (Inicio) */
+        .caja-info {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        /* Tablas para datos personales (Sobre mí) - Muy clásico */
+        .tabla-datos {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .tabla-datos td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .tabla-datos td:first-child {
+            font-weight: bold;
+            width: 30%;
+            background-color: #f0f0f0;
+        }
+
+        /* Galería (Grid sencillo con Flexbox) */
+        .galeria-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .foto-item {
+            width: 200px;
+            border: 5px solid #fff;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .foto-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .foto-item p {
+            text-align: center;
+            font-size: 12px;
+            padding: 5px;
+            margin: 0;
+            background: #eee;
+        }
+
+        /* Slider Manual (Sencillo) */
+        .visor-slider {
+            width: 100%;
+            max-width: 600px;
+            height: 350px;
+            margin: 20px auto;
+            background-color: #000;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .visor-slider img {
+            max-width: 100%;
+            max-height: 100%;
+            display: none; /* Ocultas por defecto */
+        }
+        .botones-slider {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 8px 15px;
+            background-color: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover { background-color: #555; }
+
+        /* Portafolio (Lista estilo blog) */
+        .trabajo {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .btn-descarga {
+            background-color: #4CAF50;
+            text-decoration: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+
+        /* Formulario */
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #f5f5f5;
+            padding: 20px;
+            border: 1px solid #ddd;
+        }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box; /* Para que el padding no rompa el ancho */
+        }
+        .mensaje-error {
+            color: red;
+            font-size: 12px;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #aaa;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            border-top: 4px solid #4CAF50;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="contenedor">
+        <header>
+            <h1>Aaron <span>Reyna</span></h1>
+            <p>Estudiante de Sistemas Microinformáticos y Redes</p>
+        </header>
+
+        <nav>
+            <ul>
+                <!-- Enlaces a secciones -->
+                <li><a onclick="cambiarSeccion('inicio')" id="link-inicio" class="activo">Inicio</a></li>
+                <li><a onclick="cambiarSeccion('sobre-mi')" id="link-sobre-mi">Sobre mí</a></li>
+                <li><a onclick="cambiarSeccion('galeria')" id="link-galeria">Galería</a></li>
+                <li><a onclick="cambiarSeccion('portafolio')" id="link-portafolio">Portafolio</a></li>
+                <li><a onclick="cambiarSeccion('contacto')" id="link-contacto">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <!-- SECCIÓN 1: INICIO -->
+            <section id="inicio" style="display: block;">
+                <h2>Bienvenidos a mi página personal</h2>
+                <div class="caja-info">
+                    <p>Hola, bienvenido a mi web de presentación. Aquí podrás encontrar información sobre mis estudios en SMR, mis aficiones y algunos trabajos que he realizado.</p>
+                </div>
+
+                <h3>¿Qué encontrarás aquí?</h3>
+                <ul>
+                    <li><strong>Sobre mí:</strong> Un poco de mi historia personal y académica.</li>
+                    <li><strong>Galería:</strong> Fotos de mis intereses (Hardware, Gym, Fútbol).</li>
+                    <li><strong>Portafolio:</strong> Prácticas de clase y proyectos propios.</li>
+                    <li><strong>Contacto:</strong> Un formulario para escribirme.</li>
+                </ul>
+                
+                <br>
+                <div style="text-align: center;">
+                    <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?q=80&w=600" alt="Tecnología" style="max-width: 100%; border-radius: 5px;">
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: SOBRE MÍ -->
+            <section id="sobre-mi">
+                <h2>¿Quién soy?</h2>
+                <p>Me llamo <strong>Aaron Reyna Rodriguez</strong>. Soy un estudiante apasionado por la tecnología y el deporte.</p>
+                
+                <table class="tabla-datos">
+                    <tr>
+                        <td>Edad:</td>
+                        <td>17 años</td>
+                    </tr>
+                    <tr>
+                        <td>Origen:</td>
+                        <td>España / Ecuador</td>
+                    </tr>
+                    <tr>
+                        <td>Estudios:</td>
+                        <td>Grado Medio en SMR (1º Año)</td>
+                    </tr>
+                    <tr>
+                        <td>Aficiones:</td>
+                        <td>Gimnasio (Bodybuilding amateur), Montaje de PCs, Fútbol.</td>
+                    </tr>
+                </table>
+
+                <h3>Mi Historia</h3>
+                <p>Nací en España, pero mis padres son de Ecuador, lo que me hace sentirme parte de ambas culturas. Desde pequeño mi vida fue el fútbol; jugué a nivel competitivo durante años.</p>
+                <p>Hace dos años decidí dejar el fútbol para centrarme más en mis estudios. Sin embargo, no pude dejar el deporte del todo y el año pasado empecé en el <strong>gimnasio</strong>, que ahora es mi principal vía de escape y disciplina.</p>
+            </section>
+
+            <!-- SECCIÓN 3: GALERÍA -->
+            <section id="galeria">
+                <h2>Galería de Imágenes</h2>
+                
+                <p>Aquí tienes un deslizador con mis temas favoritos:</p>
+                
+                <!-- Slider Sencillo -->
+                <div class="visor-slider">
+                    <!-- Imagen 1 -->
+                    <img src="https://images.unsplash.com/photo-1593062096033-9a26b09da705?q=80&w=600" class="mis-fotos" style="display:block;">
+                    <!-- Imagen 2 -->
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=600" class="mis-fotos">
+                    <!-- Imagen 3 -->
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=600" class="mis-fotos">
+                </div>
+
+                <div class="botones-slider">
+                    <button onclick="anteriorFoto()">Anterior</button>
+                    <button onclick="siguienteFoto()">Siguiente</button>
+                </div>
+
+                <hr>
+
+                <h3>Más fotos (Grid)</h3>
+                <div class="galeria-grid">
+                    <div class="foto-item">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=200" alt="PC">
+                        <p>Ciberseguridad</p>
+                    </div>
+                    <div class="foto-item">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=200" alt="Gym">
+                        <p>Entrenamiento</p>
+                    </div>
+                    <div class="foto-item">
+                        <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?q=80&w=200" alt="Redes">
+                        <p>Hardware</p>
+                    </div>
+                    <div class="foto-item">
+                        <img src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?q=80&w=200" alt="Fútbol">
+                        <p>Estadio</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4: PORTAFOLIO -->
+            <section id="portafolio">
+                <h2>Mis Trabajos</h2>
+                <p>Listado de proyectos y prácticas realizadas:</p>
+
+                <div class="trabajo">
+                    <div>
+                        <strong>Instalación de Windows Server</strong>
+                        <br>
+                        <small>Práctica de Sistemas Operativos - Enero 2025</small>
+                    </div>
+                    <a href="#" class="btn-descarga">Descargar PDF</a>
+                </div>
+
+                <div class="trabajo">
+                    <div>
+                        <strong>Plan de entrenamiento perfecto</strong>
+                        <br>
+                        <small>Proyecto Personal Fitness - 2024</small>
+                    </div>
+                    <a href="#" class="btn-descarga">Ver Rutina</a>
+                </div>
+
+                <div class="trabajo">
+                    <div>
+                        <strong>Dieta para conseguir masa muscular y bajar grasa</strong>
+                        <br>
+                        <small>Proyecto de Nutrición - Febrero 2025</small>
+                    </div>
+                    <a href="#" class="btn-descarga">Ver Dieta</a>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 5: CONTACTO -->
+            <section id="contacto">
+                <h2>Formulario de Contacto</h2>
+                <p>Rellena los datos para enviarme un mensaje:</p>
+
+                <form id="form-contacto">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre">
+                    <div id="error-nombre" class="mensaje-error">El nombre es obligatorio.</div>
+
+                    <label for="email">Correo Electrónico:</label>
+                    <input type="text" id="email">
+                    <div id="error-email" class="mensaje-error">Introduce un correo válido.</div>
+
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea id="mensaje" rows="5"></textarea>
+                    <div id="error-mensaje" class="mensaje-error">Escribe un mensaje por favor.</div>
+
+                    <br>
+                    <button type="submit">Enviar datos</button>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            <p>Página creada por Aaron Reyna Rodriguez - 2025</p>
+            <p>Grado Medio SMR</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT Y JQUERY ---
+
+        // 1. FUNCIONES DE NAVEGACIÓN
+        // Esta función se encarga de ocultar todas las secciones y mostrar la que queremos
+        function cambiarSeccion(idSeccion) {
+            // Usamos jQuery para ocultar todas las etiquetas <section>
+            $('section').hide();
+            
+            // Mostramos la sección que recibimos por parámetro (ej: '#inicio')
+            $('#' + idSeccion).show();
+
+            // Gestionar la clase "activo" del menú para que se ponga verde
+            $('nav a').removeClass('activo'); // Quitamos verde a todos
+            $('#link-' + idSeccion).addClass('activo'); // Ponemos verde al actual
+        }
+
+
+        // 2. SLIDER MANUAL (Lógica sencilla)
+        var indiceFoto = 0;
+        var listaFotos = $('.mis-fotos'); // Cogemos todas las fotos con esa clase
+
+        function mostrarFoto() {
+            // Ocultamos todas
+            listaFotos.hide();
+            // Mostramos la que toca según el índice
+            $(listaFotos[indiceFoto]).show();
+        }
+
+        function siguienteFoto() {
+            indiceFoto++;
+            // Si llegamos al final, volvemos al principio
+            if (indiceFoto >= listaFotos.length) {
+                indiceFoto = 0;
+            }
+            mostrarFoto();
+        }
+
+        function anteriorFoto() {
+            indiceFoto--;
+            // Si bajamos de 0, vamos a la última
+            if (indiceFoto < 0) {
+                indiceFoto = listaFotos.length - 1;
+            }
+            mostrarFoto();
+        }
+
+
+        // 3. VALIDACIÓN DEL FORMULARIO CON JQUERY
+        $(document).ready(function() {
+            
+            $('#form-contacto').submit(function(evento) {
+                // Evitamos que se envíe de verdad para poder validarlo
+                evento.preventDefault();
+                
+                var hayErrores = false;
+                
+                // Validar Nombre
+                var valorNombre = $('#nombre').val();
+                if (valorNombre == "") {
+                    $('#error-nombre').show();
+                    hayErrores = true;
+                } else {
+                    $('#error-nombre').hide();
+                }
+
+                // Validar Email (comprobamos si tiene @)
+                var valorEmail = $('#email').val();
+                if (valorEmail.indexOf('@') == -1 || valorEmail == "") {
+                    $('#error-email').show();
+                    hayErrores = true;
+                } else {
+                    $('#error-email').hide();
+                }
+
+                // Validar Mensaje
+                var valorMensaje = $('#mensaje').val();
+                if (valorMensaje == "") {
+                    $('#error-mensaje').show();
+                    hayErrores = true;
+                } else {
+                    $('#error-mensaje').hide();
+                }
+
+                // Si todo está bien
+                if (hayErrores == false) {
+                    alert("Formulario enviado correctamente. ¡Gracias!");
+                    // Aquí podríamos limpiar los campos
+                    $('#nombre').val('');
+                    $('#email').val('');
+                    $('#mensaje').val('');
+                }
+            });
+
+            // Efecto Hover simple con jQuery en las imágenes de la galería
+            $('.foto-item').hover(function(){
+                $(this).css('border-color', '#4CAF50'); // Al poner el ratón
+            }, function(){
+                $(this).css('border-color', '#fff');    // Al quitar el ratón
+            });
+
+        });
+    </script>
+</body>
+</html>
